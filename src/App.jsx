@@ -96,7 +96,14 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>Météo</h1>
-        <div className="search" ref={searchRef}>
+        <form
+          className="search"
+          ref={searchRef}
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (suggestions.length > 0) selectCity(suggestions[0])
+          }}
+        >
           <input
             type="text"
             placeholder="Rechercher une ville…"
@@ -104,6 +111,12 @@ export default function App() {
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => suggestions.length && setShowSuggestions(true)}
           />
+          <button type="submit" aria-label="Rechercher">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.5" y2="16.5" />
+            </svg>
+          </button>
           {showSuggestions && suggestions.length > 0 && (
             <ul className="suggestions">
               {suggestions.map((s, i) => (
@@ -117,7 +130,7 @@ export default function App() {
               ))}
             </ul>
           )}
-        </div>
+        </form>
       </header>
 
       <main className="card">
